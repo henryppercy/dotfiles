@@ -157,8 +157,7 @@ run = 'layout floating'
     alt-6 = 'workspace 6'
     alt-7 = 'workspace 7'
     alt-s = 'workspace s'
-    alt-o = 'workspace o'
-    alt-m = 'workspace m'
+    alt-0 = 'workspace m'
 
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
@@ -170,8 +169,7 @@ run = 'layout floating'
     alt-shift-6 = 'move-node-to-workspace 6'
     alt-shift-7 = 'move-node-to-workspace 7'
     alt-shift-s = 'move-node-to-workspace s'
-    alt-shift-o = 'move-node-to-workspace o'
-    alt-shift-m = 'move-node-to-workspace m'
+    alt-shift-0 = 'move-node-to-workspace m'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
@@ -192,9 +190,8 @@ run = 'layout floating'
     5 = 'LEN L28u-30'
     6 = 'LEN L28u-30'
     7 = 'LEN L28u-30'
-    o = 'LEN L28u-30'
     s = 'LEN L28u-30'
-    m = 'built-in'
+    0 = 'built-in'
 
 [mode.hash.binding]
     alt-backspace = 'mode main'
