@@ -18,8 +18,22 @@ function M.setup()
         root_markers = { ".git" },
     })
 
+    local vue_plugin = {
+        name = "@vue/typescript-plugin",
+        location = vim.fn.stdpath("data") .. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+        languages = { "vue" },
+        configNamespace = "typescript",
+    }
+
     vim.lsp.config("vtsls", {
         filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
+        settings = {
+            vtsls = {
+                tsserver = {
+                    globalPlugins = { vue_plugin },
+                },
+            },
+        },
         on_attach = function(client)
             client.server_capabilities.documentFormattingProvider = false
             client.server_capabilities.documentRangeFormattingProvider = false
