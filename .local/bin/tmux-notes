@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+# Fuzzy-find a work note (newest first) and open it in nvim.
+# ctrl-g toggles between matching file names and grepping note contents.
+cd ~/notes/work || exit 1
+
+# Preview a note with glow. For a grep hit, tag the source line with a marker
+# before rendering, then find it in the output to scroll to and highlight it.
+# Falls back to bat when the marker doesn't survive (e.g. it's in frontmatter).
+preview() {
+  local file=$1 line=$2 mark=XXNOTESHITXX out row
+  local glow=(glow --style dark --width "$FZF_PREVIEW_COLUMNS")
+  [[ -z $line ]] && exec "${glow[@]}" "$file"
+
+  out=$(sed "${line}s/\$/ $mark/" "$file" | "${glow[@]}" -)
+  row=$(grep -n -m1 "$mark" <<<"$out" | cut -d: -f1)
+  [[ -z $row ]] && exec bat --color=always --style=plain --highlight-line "$line" \
+    --line-range "$((line > FZF_PREVIEW_LINES / 2 ? line - FZF_PREVIEW_LINES / 2 : 1)):" "$file"
+
+  sed "${row}s/^ /"$'\e['"${HL}m▌"$'\e[m'"/; ${row}s/$mark/"$'\e['"${HL}m◀"$'\e[m'"/" <<<"$out" |
+    tail -n +"$((row > FZF_PREVIEW_LINES / 2 ? row - FZF_PREVIEW_LINES / 2 : 1))"
+}
+[[ $1 == --preview ]] && { preview "$2" "$3"; exit; }
+
+export SELF=$(realpath "$0")
+
+# Mark grep hits in the status line's blue, so it follows the theme switcher
+hex=$(tmux show-environment -g color_right 2>/dev/null | cut -d'#' -f2)
+hex=${hex:-5CCEFF}
+export HL="1;38;2;$((16#${hex:0:2}));$((16#${hex:2:2}));$((16#${hex:4:2}))"
+
+export FILES_CMD="fd -e md --strip-cwd-prefix --exec-batch ls -t"
+export GREP_CMD="rg --line-number --no-heading --color=always --smart-case --type md --"
+
+sel=$(eval "$FILES_CMD" | fzf \
+  --ansi --delimiter : --scheme path --with-shell 'bash -c' \
+  --prompt 'notes> ' \
+  --header 'ctrl-g: toggle name / content search' \
+  --preview '"$SELF" --preview {1} {2}' \
+  --preview-window 'right,60%,noinfo' \
+  --bind 'start:unbind(change)' \
+  --bind 'change:reload:sleep 0.1; $GREP_CMD {q} || true' \
+  --bind 'ctrl-g:transform:[[ $FZF_PROMPT == "notes> " ]] &&
+    echo "change-prompt(grep> )+disable-search+rebind(change)+reload($GREP_CMD {q} || true)" ||
+    echo "change-prompt(notes> )+enable-search+unbind(change)+reload($FILES_CMD)"') || exit 0
+
+IFS=: read -r file line _ <<<"$sel"
+exec nvim ${line:++"$line"} "$file"
