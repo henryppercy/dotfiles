@@ -53,9 +53,9 @@ automatically-unhide-macos-hidden-apps = true
 # check-further-callbacks = true
 # run = ['layout floating', 'move-node-to-workspace S']  # The callback itself
 
-[[on-window-detected]]
-if.app-name-regex-substring = 'finder'
-run = 'layout floating'
+# [[on-window-detected]]
+# if.app-name-regex-substring = 'finder'
+# run = 'layout floating'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Zen'
@@ -87,8 +87,8 @@ run = 'layout floating'
     inner.horizontal = [{ monitor."LEN L28u-30" = 30 }, 10]
     inner.vertical =   [{ monitor."LEN L28u-30" = 30 }, 10]
     outer.left =       [{ monitor."LEN L28u-30" = 150 }, 10]
-    outer.bottom =     [{ monitor."LEN L28u-30" = 100 }, 10]
-    outer.top =        [{ monitor."LEN L28u-30" = 100 }, 10]
+    outer.bottom =     [{ monitor."LEN L28u-30" = 80 }, 10]
+    outer.top =        [{ monitor."LEN L28u-30" = 80 }, 10]
     outer.right =      [{ monitor."LEN L28u-30" = 150 }, 10]
 
 
@@ -155,7 +155,6 @@ run = 'layout floating'
     alt-4 = 'workspace 4'
     alt-5 = 'workspace 5'
     alt-6 = 'workspace 6'
-    alt-7 = 'workspace 7'
     alt-s = 'workspace s'
     alt-0 = 'workspace 0'
 
@@ -167,7 +166,6 @@ run = 'layout floating'
     alt-shift-4 = 'move-node-to-workspace 4'
     alt-shift-5 = 'move-node-to-workspace 5'
     alt-shift-6 = 'move-node-to-workspace 6'
-    alt-shift-7 = 'move-node-to-workspace 7'
     alt-shift-s = 'move-node-to-workspace s'
     alt-shift-0 = 'move-node-to-workspace 0'
 
