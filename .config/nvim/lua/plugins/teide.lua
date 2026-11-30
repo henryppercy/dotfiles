@@ -23,21 +23,7 @@ function M.setup()
         },
         dim_inactive = false,
         on_highlights = function(hl, c)
-            for i = 1, 6 do
-                hl["@markup.heading." .. i .. ".markdown"] = { fg = c.fg, bold = true }
-                hl["RenderMarkdownH" .. i .. "Bg"] = { bg = c.bg_dark }
-            end
-            hl["@markup.heading.1.markdown"] = { fg = c.fg, bold = true }
-            hl["@markup.heading.2.markdown"] = { fg = c.fg, bold = true }
-            hl["@markup.heading.3.markdown"] = { fg = c.fg, }
-            hl["@markup.heading.4.markdown"] = { fg = c.fg, }
-            hl["@markup.heading.5.markdown"] = { fg = c.fg, italic = true }
-            hl["@markup.heading.6.markdown"] = { fg = c.fg, italic = true }
-
             hl["RenderMarkdownBullet"] = { fg = c.fg }
-            hl["RenderMarkdownDash"] = { fg = c.fg }
-            hl["RenderMarkdownTableHead"] = { fg = c.fg }
-            hl["RenderMarkdownTableRow"] = { fg = c.fg }
             hl["RenderMarkdownChecked"] = { fg = c.fg }
             hl["RenderMarkdownUnchecked"] = { fg = c.fg }
             hl["RenderMarkdownTodo"] = { fg = c.fg }
@@ -53,21 +39,11 @@ function M.setup()
             -- frontmatter delimiters (the --- lines)
             hl["@punctuation.delimiter.markdown"] = { fg = c.fg }
 
-            -- links
-            hl["@markup.link.label.markdown_inline"] = { fg = c.fg, underline = true }
-            hl["@markup.link.url.markdown_inline"] = { fg = c.fg }
-            hl["@markup.link.markdown_inline"] = { fg = c.fg }
-            hl["RenderMarkdownLink"] = { fg = c.fg }
-
             -- other bits you might still see coloured
             hl["@markup.italic.markdown_inline"] = { fg = c.fg, italic = true }
             hl["@markup.strong.markdown_inline"] = { fg = c.fg, bold = true }
             hl["@markup.strikethrough.markdown_inline"] = { fg = c.fg, strikethrough = true }
-            hl["@markup.raw.markdown_inline"] = { fg = c.fg } -- inline code text
 
-            hl["RenderMarkdownCode"] = { bg = c.bg_dark }
-            hl["RenderMarkdownCodeInline"] = { bg = c.bg_dark }
-            hl["RenderMarkdownCodeBorder"] = { bg = c.bg_dark }
             hl["@markup.list.markdown"] = { fg = c.fg, bold = true }
 
             hl["RenderMarkdownCancelled"] = { fg = c.fg_dark }

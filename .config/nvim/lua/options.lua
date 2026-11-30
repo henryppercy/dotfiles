@@ -36,9 +36,9 @@ function M.setup()
     opt.linebreak = true
     opt.foldmethod = "expr"
     opt.foldexpr =
-    "v:lua.vim.treesitter.foldexpr()"                -- lsp.lua upgrades this per-buffer when the LSP server supports folding ranges
+    "v:lua.vim.treesitter.foldexpr()" -- lsp.lua upgrades this per-buffer when the LSP server supports folding ranges
     opt.foldtext = "v:lua.vim.lsp.foldtext()"
-    opt.foldlevel = 99                               -- start with all folds open
+    opt.foldlevel = 99                -- start with all folds open
     opt.foldlevelstart = 99
     opt.relativenumber = true
 
@@ -47,9 +47,21 @@ function M.setup()
         pattern = { "markdown", "text", "gitcommit" },
         callback = function()
             vim.opt_local.wrap = true
+
+            vim.opt_local.breakindent = true -- wrapped list items hang under their text, not the bullet
+            vim.opt_local.breakindentopt = "list:-1"
+
             vim.opt_local.spell = true
             vim.opt_local.spelllang = { "en_gb" }
             vim.opt_local.spelloptions = "camel"
+        end,
+    })
+
+    vim.api.nvim_create_autocmd("FileType", {
+        pattern = "markdown",
+        callback = function()
+            vim.opt_local.number = false
+            vim.opt_local.relativenumber = false
         end,
     })
 
