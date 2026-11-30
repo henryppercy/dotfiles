@@ -1,5 +1,5 @@
 [user]
-    name = henryppercy
+    name = Henry Percy
     email = henryppercy@gmail.com
 
 [gpg]
@@ -26,3 +26,7 @@
 
 [includeIf "gitdir:~/code/rework/"]
     path = ~/.gitconfig-rework
+[url "git@ssh.bitbucket.org:"]
+	insteadOf = git@bitbucket.org:
+[url "ssh://git@ssh.bitbucket.org/"]
+	insteadOf = ssh://git@bitbucket.org/
