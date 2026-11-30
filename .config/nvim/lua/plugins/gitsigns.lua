@@ -2,24 +2,25 @@ local M = {}
 
 function M.setup()
     local colors = require("teide.colors").setup()
+    local icons = require("icons")
 
     require("gitsigns").setup({
         current_line_blame = true,
         signs = {
-            add = { text = "▎" },
-            change = { text = "▎" },
+            add = { text = icons.bar.vertical_left },
+            change = { text = icons.bar.vertical_left },
             delete = { text = "" },
             topdelete = { text = "" },
-            changedelete = { text = "▎" },
-            untracked = { text = "┆" },
+            changedelete = { text = icons.bar.vertical_left },
+            untracked = { text = icons.bar.vertical_dashed },
         },
         signs_staged = {
-            add = { text = "▎" },
-            change = { text = "▎" },
+            add = { text = icons.bar.vertical_left },
+            change = { text = icons.bar.vertical_left },
             delete = { text = "" },
             topdelete = { text = "" },
-            changedelete = { text = "▎" },
-            untracked = { text = "┆" },
+            changedelete = { text = icons.bar.vertical_left },
+            untracked = { text = icons.bar.vertical_dashed },
         },
         on_attach = function(bufnr)
             local gs = require("gitsigns")

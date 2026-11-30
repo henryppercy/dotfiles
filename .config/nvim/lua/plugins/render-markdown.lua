@@ -40,6 +40,8 @@ local function apply_highlights()
 end
 
 function M.setup()
+    local icons = require("icons")
+
     require("render-markdown").setup({
         sign = {
             enabled = false
@@ -60,30 +62,30 @@ function M.setup()
             inline_pad = 1,
         },
         dash = {
-            icon = "─",
+            icon = icons.bar.horizontal_thin,
         },
         quote = {
-            icon = "│",
+            icon = icons.bar.vertical_center_thin,
         },
         pipe_table = {
             style = "normal",
         },
         bullet = {
-            icons = { "•", "•", "•", "•" },
+            icons = { icons.bullet, icons.bullet, icons.bullet, icons.bullet },
         },
         checkbox = {
-            checked = { icon = "󰄮" },
-            unchecked = { icon = "" },
+            checked = { icon = icons.checkbox.checked },
+            unchecked = { icon = icons.checkbox.unchecked },
             custom = {
                 todo = {
                     raw = '[-]',
-                    rendered = '',
+                    rendered = icons.checkbox.todo,
                     highlight = 'RenderMarkdownCancelled',
                     scope_highlight = 'RenderMarkdownCancelledScope',
                 },
                 in_progress = {
                     raw = '[/]',
-                    rendered = '◧',
+                    rendered = icons.checkbox.in_progress,
                 },
             },
         },
