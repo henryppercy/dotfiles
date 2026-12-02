@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 
 # Read a markdown file rendered by glow, paged through less (q to close).
-# Usage: glow-view <file> [line] — opens scrolled to the source line, if given.
+# Usage: glow-view <file> [line] opens scrolled to the source line, if given.
 file=$1 line=$2 mark=XXGLOWVIEWXX
-cols=$(tput cols)
-glow=(glow --style dark --width "$((cols > 2 ? cols - 2 : 80))")
+glow=(glow --style dark)
 
 # Tag the source line with a marker, find it in the rendered output, then drop it
 if [[ -n $line ]]; then
@@ -13,7 +12,7 @@ if [[ -n $line ]]; then
   out=${out//" $mark"/}
   out=${out//$mark/}
 else
-  out=$("${glow[@]}" "$file")
+  out=$("${glow[@]}" - <"$file")
 fi
 
 # Put the target 30% down the screen, clamped so we never scroll past either end
