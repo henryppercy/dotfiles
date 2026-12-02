@@ -35,7 +35,8 @@ export GREP_CMD="rg --line-number --no-heading --color=always --smart-case --typ
 sel=$(eval "$FILES_CMD" | fzf \
   --ansi --delimiter : --scheme path --with-shell 'bash -c' \
   --prompt 'notes> ' \
-  --header 'ctrl-g: toggle name / content search' \
+  --header 'ctrl-g: toggle name / content search, ctrl-v: read in glow' \
+  --bind 'ctrl-v:execute(glow-view {1} {2})' \
   --preview '"$SELF" --preview {1} {2}' \
   --preview-window 'right,60%,noinfo' \
   --bind 'start:unbind(change)' \

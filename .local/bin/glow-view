@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# Read a markdown file rendered by glow, paged through less (q to close).
+# Usage: glow-view <file> [line] — opens scrolled to the source line, if given.
+file=$1 line=$2 mark=XXGLOWVIEWXX
+cols=$(tput cols)
+glow=(glow --style dark --width "$((cols > 2 ? cols - 2 : 80))")
+
+# Tag the source line with a marker, find it in the rendered output, then drop it
+if [[ -n $line ]]; then
+  out=$(sed "${line}s/\$/ $mark/" "$file" | "${glow[@]}" -)
+  row=$(grep -n -m1 "$mark" <<<"$out" | cut -d: -f1)
+  out=${out//" $mark"/}
+  out=${out//$mark/}
+else
+  out=$("${glow[@]}" "$file")
+fi
+
+# Put the target 30% down the screen, clamped so we never scroll past either end
+if [[ -n $row ]]; then
+  height=$(($(tput lines) - 1)) # less keeps the last line for its prompt
+  total=$(wc -l <<<"$out")
+  top=$((row - height * 3 / 10))
+  ((top > total - height + 1)) && top=$((total - height + 1))
+  ((top < 1)) && top=1
+fi
+
+exec less -R ${top:++"${top}g"} <<<"$out"

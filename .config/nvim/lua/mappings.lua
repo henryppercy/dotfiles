@@ -56,6 +56,18 @@ function M.setup()
         vim.notify(path, vim.log.levels.INFO, { title = "Copied path" })
     end, { desc = "Copy relative path" })
     keymap.set("n", "<leader>bY", ":%y+<CR>", { desc = "Yank buffer to clipboard" })
+    keymap.set("n", "<leader>bv", function()
+        if not vim.env.TMUX then
+            vim.notify("glow view needs tmux", vim.log.levels.WARN)
+            return
+        end
+        -- render the buffer as it stands, unsaved edits included
+        local tmp = vim.fn.tempname() .. ".md"
+        vim.fn.writefile(vim.api.nvim_buf_get_lines(0, 0, -1, false), tmp)
+        local line = vim.api.nvim_win_get_cursor(0)[1]
+        vim.system({ "tmux", "display-popup", "-E", "-w", "80%", "-h", "90%", "-T", " glow ",
+            "glow-view " .. tmp .. " " .. line .. "; rm -f " .. tmp })
+    end, { desc = "View in glow" })
 
     local function center_buffer(width)
         return function()
