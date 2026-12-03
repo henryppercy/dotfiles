@@ -69,27 +69,24 @@ function M.setup()
             "glow-view " .. tmp .. " " .. line .. "; rm -f " .. tmp })
     end, { desc = "View in glow" })
 
-    local function center_buffer(width)
-        return function()
-            local nnp = require("no-neck-pain")
-            local enabled = _G.NoNeckPain and _G.NoNeckPain.state and _G.NoNeckPain.state.enabled
-
-            if not enabled then
-                if _G.NoNeckPain.config == nil then
-                    _G.NoNeckPain.config = require("no-neck-pain.config").options
-                end
-                _G.NoNeckPain.config.width = width
-                nnp.enable()
-            elseif _G.NoNeckPain.config.width == width then
-                nnp.toggle()
-            else
-                nnp.resize(width)
-            end
+    local nnp = require("plugins.no-neck-pain")
+    keymap.set("n", "<leader>bcw", function() nnp.center(80) end, { desc = "Center buffer (writing width)" })
+    keymap.set("n", "<leader>bcc", function() nnp.center(160) end, { desc = "Center buffer (code width)" })
+    keymap.set("n", "<leader>bD", function()
+        local dim = require("snacks").dim
+        if dim.enabled then dim.disable() else dim.enable() end
+    end, { desc = "Toggle dim" })
+    keymap.set("n", "<leader>bz", function()
+        local dim = require("snacks").dim
+        local on = _G.NoNeckPain and _G.NoNeckPain.state and _G.NoNeckPain.state.enabled
+        if on or dim.enabled then
+            if on then require("no-neck-pain").disable() end
+            dim.disable()
+        else
+            nnp.center(80)
+            dim.enable()
         end
-    end
-
-    keymap.set("n", "<leader>bcw", center_buffer(80), { desc = "Center buffer (writing width)" })
-    keymap.set("n", "<leader>bcc", center_buffer(160), { desc = "Center buffer (code width)" })
+    end, { desc = "Toggle focus mode" })
 
     -- split navigation
     keymap.set("n", "<C-h>", "<C-w>h", { desc = "Move to left split" })
