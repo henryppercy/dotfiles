@@ -26,9 +26,6 @@ function M.setup()
     keymap.set({ "n", "x", "o" }, "H", "^", { desc = "First non-blank character" })
     keymap.set({ "n", "x", "o" }, "L", "g_", { desc = "Last non-blank character" })
 
-    -- text
-    keymap.set("n", "<leader>u", "gUl", { desc = "Capitalise letter under cursor" })
-
     -- code
     keymap.set("n", "<leader>cf", function() require("conform").format({ lsp_format = "fallback" }) end,
         { desc = "Format" })
