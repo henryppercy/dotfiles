@@ -84,7 +84,7 @@ function M.setup()
         scope = { enabled = false },
         scroll = { enabled = false },
         statuscolumn = { enabled = false },
-        words = { enabled = false },
+        words = { enabled = true },
     })
 
     local snacks = require("snacks")
@@ -93,6 +93,7 @@ function M.setup()
     map("n", "<leader><space>", function() snacks.picker.smart() end, { desc = "Smart Find Files" })
     map("n", "<leader>ff", function() snacks.picker.files({ hidden = true }) end, { desc = "Find Files" })
     map("n", "<leader>fg", function() snacks.picker.grep() end, { desc = "Grep" })
+    map({ "n", "x" }, "<leader>fw", function() snacks.picker.grep_word() end, { desc = "Grep word or selection" })
     map("n", "<leader>fb", function() snacks.picker.buffers() end, { desc = "Buffers" })
     map("n", "<leader>fh", function() snacks.picker.help() end, { desc = "Help" })
     map("n", "<leader>fr", function() snacks.picker.recent() end, { desc = "Recents" })
