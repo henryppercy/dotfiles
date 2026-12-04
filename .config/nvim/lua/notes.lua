@@ -47,7 +47,7 @@ end
 function M.setup()
     local register = require("mappings").register
 
-    register({ "<leader>n", group = "notes" })
+    register({ "<leader>n", group = "Notes" })
 
     -- create / open
     register({ "<leader>nd", function() M.exec({ "daily" }) end, desc = "Open today's daily note" })

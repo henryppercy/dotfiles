@@ -6,6 +6,7 @@ function M.setup()
     require("mappings").register({
         { "<leader>b",  group = "Buffer" },
         { "<leader>bc", group = "Center" },
+        { "<leader>by", group = "Yank" },
         { "<leader>c",  group = "Code" },
         { "<leader>f",  group = "Find" },
         { "<leader>g",  group = "Git" },

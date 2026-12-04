@@ -50,12 +50,18 @@ function M.setup()
     -- buffer
     keymap.set("n", "<leader>bb", "<C-^><CR>", { desc = "Alternative buffer" })
     keymap.set("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
-    keymap.set("n", "<leader>by", function()
-        local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
-        vim.fn.setreg("+", path)
-        vim.notify(path, vim.log.levels.INFO, { title = "Copied path" })
-    end, { desc = "Copy relative path" })
-    keymap.set("n", "<leader>bY", ":%y+<CR>", { desc = "Yank buffer to clipboard" })
+    local function copy_path(modifier)
+        return function()
+            local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), modifier)
+            vim.fn.setreg("+", path)
+            vim.notify(path, vim.log.levels.INFO, { title = "Copied path" })
+        end
+    end
+
+    keymap.set("n", "<leader>byr", copy_path(":."), { desc = "Copy relative path" })
+    keymap.set("n", "<leader>bya", copy_path(":p"), { desc = "Copy absolute path" })
+    keymap.set("n", "<leader>byf", copy_path(":t"), { desc = "Copy filename" })
+    keymap.set("n", "<leader>byb", ":%y+<CR>", { desc = "Yank buffer to clipboard" })
     keymap.set("n", "<leader>bv", function()
         if not vim.env.TMUX then
             vim.notify("glow view needs tmux", vim.log.levels.WARN)
