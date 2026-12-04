@@ -41,3 +41,6 @@ keybind = alt+left=unbind
 keybind = alt+right=unbind
 macos-option-as-alt = true
 
+# # is on option+3, which option-as-alt turns into esc+3
+keybind = alt+digit_3=text:#
+
