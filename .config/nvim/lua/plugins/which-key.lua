@@ -12,7 +12,6 @@ function M.setup()
         { "<leader>I",  group = "Install" },
         { "<leader>i",  group = "Insert" },
         { "<leader>n",  group = "Notes" },
-        { "<leader>nt", group = "Time" },
         { "<leader>x",  group = "Checkbox" },
         { "<leader>z",  group = "Zen" },
     })
