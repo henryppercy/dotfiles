@@ -47,16 +47,32 @@ function M.setup()
         return " " .. result
     end
 
-    vim.api.nvim_create_autocmd({ "BufEnter", "BufModifiedSet", "WinEnter" }, {
-        callback = function()
-            local win = vim.api.nvim_get_current_win()
-            local config = vim.api.nvim_win_get_config(win)
+    local function set_winbar(win)
+        if vim.api.nvim_win_get_config(win).relative ~= "" then
+            return
+        end
+        vim.api.nvim_win_call(win, function()
+            vim.api.nvim_set_option_value("winbar", get_winbar(), { win = win })
+        end)
+    end
 
-            if config.relative ~= "" then
-                return
+    local function update()
+        set_winbar(vim.api.nvim_get_current_win())
+    end
+
+    vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
+        callback = update,
+    })
+
+    vim.api.nvim_create_autocmd("OptionSet", {
+        pattern = { "modified", "readonly", "buftype" },
+        callback = function(ev)
+            local buf = (ev.buf ~= nil and ev.buf ~= 0) and ev.buf or vim.api.nvim_get_current_buf()
+            for _, win in ipairs(vim.api.nvim_list_wins()) do
+                if vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_buf(win) == buf then
+                    set_winbar(win)
+                end
             end
-
-            vim.wo.winbar = get_winbar()
         end,
     })
 end
